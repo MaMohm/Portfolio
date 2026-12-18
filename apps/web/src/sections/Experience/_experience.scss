@@ -1,0 +1,77 @@
+/* ===== EXPERIENCE SECTION (styled strictly with classic MaMohm/Portfolio tokens) ===== */
+.experience {
+  padding: 8rem 0;
+  background: var(--bg-white);
+  overflow-x: clip;
+
+  .experience_list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+}
+
+.experience_card {
+  background: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-light);
+  transition: var(--transition);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+    border-left-color: var(--secondary-color);
+  }
+
+  .experience_header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .experience_period {
+    display: inline-block;
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .experience_org {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 2.1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .experience_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    list-style: none;
+    margin-top: 1.2rem;
+
+    li {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      color: var(--text-dark);
+      padding: 0.3rem 1rem;
+      border-radius: 14px;
+      font-size: 1.3rem;
+      font-weight: 500;
+    }
+  }
+}

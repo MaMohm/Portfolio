@@ -1,0 +1,26 @@
+/* ===== ABOUT SECTION (1:1 from MaMohm/Portfolio) ===== */
+.about {
+  padding: 8rem 0;
+  background: var(--bg-light);
+
+  .grid {
+    align-items: center;
+  }
+
+  .grid_item img {
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .section_title {
+    text-align: left;
+
+    &::after {
+      left: 0;
+      transform: none;
+    }
+  }
+}

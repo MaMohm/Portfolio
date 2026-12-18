@@ -1,0 +1,11 @@
+// Self-hosted classic fonts (OFL-1.1) — zero third-party Google Fonts requests
+@use '@fontsource-variable/playfair-display/index.css' as playfair-display;
+@use '@fontsource-variable/inter/index.css' as inter;
+@use '@fontsource/ibm-plex-sans-arabic/index.css' as ibm-plex-sans-arabic;
+@use '@fontsource/ibm-plex-mono/index.css' as ibm-plex-mono;
+
+@use 'base/theme';
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/accessibility';
+@use 'base/globals';

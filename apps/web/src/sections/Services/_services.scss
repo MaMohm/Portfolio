@@ -1,0 +1,90 @@
+/* ===== SERVICES SECTION (1:1 from MaMohm/Portfolio) ===== */
+.services {
+  padding: 8rem 0;
+  background: white;
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    align-items: stretch;
+
+    @include mobile-only {
+      grid-template-columns: 1fr;
+    }
+
+    @include desktop-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .grid_item {
+    display: contents;
+  }
+}
+
+.service {
+  background: var(--bg-light);
+  padding: 3rem 2rem;
+  border-radius: var(--border-radius);
+  text-align: center;
+  transition: var(--transition);
+  border: 1px solid var(--border-color);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @include mobile-only {
+    padding: 2rem 1.5rem;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--primary-color);
+
+    .service_icon {
+      background: var(--secondary-color);
+      transform: scale(1.1);
+    }
+  }
+}
+
+.service_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  margin: 0 auto 2rem;
+  transition: var(--transition);
+
+  img {
+    width: 35px;
+    height: 35px;
+    filter: brightness(0) invert(1);
+  }
+}
+
+.service_content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  h3 {
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+    font-size: 2rem;
+  }
+
+  p {
+    color: var(--text-light);
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: 0;
+  }
+}

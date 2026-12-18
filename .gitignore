@@ -1,37 +1,25 @@
-# إنشاء ملف .gitignore
-echo "# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Editor files
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Logs
-*.log
-npm-debug.log*
-
-# Runtime data
-pids
-*.pid
-*.seed
-
-# Dependency directories
+# Dependencies
 node_modules/
 
-# Optional npm cache directory
-.npm
+# Build outputs
+dist/
+*.tsbuildinfo
 
-# Optional REPL history
-.node_repl_history
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.mysql.example
+.mysql-tls/
 
-# Cache files
-.cache/
-*.cache" > .gitignore
+# Uploaded media (never commit user uploads)
+uploads/*
+!uploads/.gitkeep
+apps/api/uploads/*
+!apps/api/uploads/.gitkeep
+
+# Tooling & OS
+.wrangler/
+.DS_Store
+Thumbs.db
+*.log
