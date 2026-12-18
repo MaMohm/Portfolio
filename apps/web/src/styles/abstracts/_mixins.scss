@@ -1,0 +1,28 @@
+@use 'variables' as *;
+
+@mixin mobile-only {
+  @media screen and (max-width: $bp-mobile-max) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media screen and (min-width: $bp-desktop-min) {
+    @content;
+  }
+}
+
+@mixin wide-up {
+  @media screen and (min-width: $bp-wide-min) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+@mixin tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

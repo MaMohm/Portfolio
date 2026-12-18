@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+/* ===== TYPOGRAPHY (1:1 from MaMohm/Portfolio) ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-serif;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+h1 { font-size: 4.8rem; font-weight: 700; }
+h2 { font-size: 3.6rem; }
+h3 { font-size: 2.4rem; }
+h4 { font-size: 2rem; }
+
+p {
+  margin-bottom: 1.5rem;
+  color: var(--text-light);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--primary-color);
+}
+
+code,
+.mono,
+.tabular-nums {
+  font-family: $font-mono;
+  @include tabular-nums;
+}
