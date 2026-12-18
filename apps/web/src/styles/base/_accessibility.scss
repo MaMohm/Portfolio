@@ -1,0 +1,58 @@
+@use '../abstracts' as *;
+
+/* ===== ACCESSIBILITY & REDUCED MOTION (1:1 from MaMohm/Portfolio) ===== */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1.6rem;
+  z-index: 2000;
+  padding: 1rem 1.8rem;
+  background: var(--primary-color);
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: top 0.2s ease;
+
+  &:focus {
+    top: 1.6rem;
+    @include focus-ring;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.filter-btn:focus-visible,
+.card_overlay a:focus-visible,
+.card_overlay button:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  @include focus-ring;
+}
+
+.certificate-card:focus-within {
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+  border-radius: var(--border-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .progressbar .bar,
+  .portfolio-item {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

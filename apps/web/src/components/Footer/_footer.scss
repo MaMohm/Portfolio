@@ -1,0 +1,60 @@
+/* ===== FOOTER (1:1 from MaMohm/Portfolio) ===== */
+.site-footer {
+  background: var(--text-dark);
+  color: white;
+  padding: 3rem 0;
+  text-align: center;
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+
+    @include mobile-only {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .grid_item {
+    align-items: center;
+    justify-content: center;
+
+    p {
+      color: #bdc3c7;
+      margin: 0;
+      font-size: 1.4rem;
+    }
+  }
+
+  .header_socials_icon {
+    justify-content: center;
+
+    .icons {
+      background: #34495e;
+
+      &:hover {
+        background: var(--primary-color);
+      }
+    }
+  }
+
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 0.8rem;
+
+    a {
+      color: #bdc3c7;
+      font-size: 1.3rem;
+      transition: var(--transition);
+
+      &:hover {
+        color: #ffffff;
+        text-decoration: underline;
+      }
+    }
+  }
+}

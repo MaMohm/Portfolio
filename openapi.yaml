@@ -1,0 +1,343 @@
+openapi: '3.1.0'
+info:
+  title: Portfolio Classic Full-Stack API
+  version: '1.0.0'
+  description: >
+    Contract-first REST API for marwandev.com portfolio, contact form (ALTCHA + SMTP + MySQL),
+    public CMS feed, safe image uploads, and TOTP-protected admin panel.
+
+servers:
+  - url: https://api.marwandev.com
+    description: Production (Hostinger VPS behind shared Caddy)
+  - url: http://localhost:3000
+    description: Local development
+
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Liveness & MySQL readiness check
+      responses:
+        '200':
+          description: Service healthy
+        '503':
+          description: Database unavailable
+
+  /challenge:
+    get:
+      operationId: getChallenge
+      summary: Generate a proof-of-work ALTCHA challenge (expires in 10 minutes)
+      responses:
+        '200':
+          description: ALTCHA challenge
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AltchaChallenge'
+
+  /contact:
+    post:
+      operationId: postContact
+      summary: Submit a contact message (Zod + ALTCHA + MySQL + SMTP)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactRequest'
+      responses:
+        '202':
+          description: Message persisted and queued for email delivery
+        '400':
+          description: Validation or ALTCHA error
+        '429':
+          description: Rate limit exceeded
+
+  /api/portfolio:
+    get:
+      operationId: getPublicPortfolio
+      summary: Fetch published projects, skills, and certificates from MySQL
+      responses:
+        '200':
+          description: Public portfolio payload
+
+  /uploads/{filename}:
+    get:
+      operationId: getUploadedAsset
+      summary: Serve a validated uploaded image asset safely
+      parameters:
+        - name: filename
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9a-f-]{36}\.(png|jpg|webp)$'
+      responses:
+        '200':
+          description: Binary image content
+        '400':
+          description: Invalid filename
+        '404':
+          description: Asset not found
+
+  /admin/login:
+    post:
+      operationId: adminLogin
+      summary: Authenticate admin with password (bcrypt) + 6-digit TOTP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminLoginRequest'
+      responses:
+        '200':
+          description: Authenticated (sets HttpOnly Secure SameSite=Strict session cookie)
+        '401':
+          description: Invalid credentials
+        '429':
+          description: Rate limit exceeded
+
+  /admin/logout:
+    post:
+      operationId: adminLogout
+      summary: Destroy current admin session
+      responses:
+        '200':
+          description: Logged out
+
+  /admin/me:
+    get:
+      operationId: adminMe
+      summary: Check current admin session validity
+      responses:
+        '200':
+          description: Valid session
+        '401':
+          description: Unauthorized
+
+  /admin/analytics:
+    get:
+      operationId: adminAnalytics
+      summary: Dashboard KPI summary for explicit time window (7d, 30d, 90d)
+      parameters:
+        - name: range
+          in: query
+          schema:
+            type: string
+            enum: ['7d', '30d', '90d']
+            default: '30d'
+      responses:
+        '200':
+          description: Aggregated KPI counts
+
+  /admin/messages:
+    get:
+      operationId: listAdminMessages
+      summary: Paginated contact messages list
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+        - name: status
+          in: query
+          schema: { type: string, enum: ['all', 'unread', 'read', 'archived'], default: 'all' }
+      responses:
+        '200':
+          description: Paginated contact messages
+
+  /admin/messages/{id}:
+    patch:
+      operationId: updateAdminMessageStatus
+      summary: Mark message as read, unread, or archived
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Updated
+    delete:
+      operationId: deleteAdminMessage
+      summary: Permanently delete a contact message (GDPR right to erasure)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Deleted
+
+  /admin/projects:
+    get:
+      operationId: listAdminProjects
+      summary: List all projects (published and drafts)
+      responses:
+        '200': { description: Projects list }
+    post:
+      operationId: createAdminProject
+      summary: Create a portfolio project
+      responses:
+        '201': { description: Created }
+
+  /admin/projects/{id}:
+    put:
+      operationId: updateAdminProject
+      summary: Update a portfolio project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Updated }
+    delete:
+      operationId: deleteAdminProject
+      summary: Delete a portfolio project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Deleted }
+
+  /admin/skills:
+    get:
+      operationId: listAdminSkills
+      summary: List all technical skills
+      responses:
+        '200': { description: Skills list }
+    post:
+      operationId: createAdminSkill
+      summary: Create a skill item
+      responses:
+        '201': { description: Created }
+
+  /admin/skills/{id}:
+    put:
+      operationId: updateAdminSkill
+      summary: Update a skill item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Updated }
+    delete:
+      operationId: deleteAdminSkill
+      summary: Delete a skill item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Deleted }
+
+  /admin/certificates:
+    get:
+      operationId: listAdminCertificates
+      summary: List all certificates
+      responses:
+        '200': { description: Certificates list }
+    post:
+      operationId: createAdminCertificate
+      summary: Create a certificate item
+      responses:
+        '201': { description: Created }
+
+  /admin/certificates/{id}:
+    put:
+      operationId: updateAdminCertificate
+      summary: Update a certificate item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Updated }
+    delete:
+      operationId: deleteAdminCertificate
+      summary: Delete a certificate item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Deleted }
+
+  /admin/uploads:
+    get:
+      operationId: listAdminUploads
+      summary: List uploaded image assets
+      responses:
+        '200': { description: Uploads list }
+    post:
+      operationId: uploadAdminImage
+      summary: Upload a validated PNG/JPEG/WebP image (max 2 MB, magic bytes verified)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '201': { description: Image stored }
+        '400': { description: Invalid file type or size }
+        '413': { description: Payload too large }
+
+  /admin/uploads/{id}:
+    delete:
+      operationId: deleteAdminUpload
+      summary: Delete an uploaded image asset from disk and database
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Deleted }
+
+components:
+  schemas:
+    AltchaChallenge:
+      type: object
+      required: [algorithm, challenge, maxnumber, salt, signature]
+      properties:
+        algorithm: { type: string, example: SHA-256 }
+        challenge: { type: string }
+        maxnumber: { type: integer }
+        salt: { type: string }
+        signature: { type: string }
+
+    ContactRequest:
+      type: object
+      required: [name, email, message, challenge, consent]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 100 }
+        email: { type: string, format: email, maxLength: 254 }
+        company: { type: string, maxLength: 120 }
+        message: { type: string, minLength: 10, maxLength: 2000 }
+        challenge: { type: string, minLength: 1 }
+        consent: { type: boolean, const: true }
+
+    AdminLoginRequest:
+      type: object
+      required: [password, totp]
+      properties:
+        password: { type: string, minLength: 1, maxLength: 200 }
+        totp: { type: string, pattern: '^[0-9]{6}$' }

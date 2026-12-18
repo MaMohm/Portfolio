@@ -1,0 +1,9 @@
+# Shared Caddy site block (installed into /opt/edge/sites/)
+# Upstream uses the unique network alias on edge-portfolio-classic.
+# Shared Caddy terminates TLS and sets Strict-Transport-Security.
+
+api.marwandev.com {
+	import cloudflare_origin marwandev.com
+	import proxy_client_ip portfolio-classic-api:3000
+	import security_headers
+}

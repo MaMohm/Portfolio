@@ -1,0 +1,333 @@
+@use '../abstracts' as *;
+
+/* ===== LAYOUT COMPONENTS & ANIMATIONS (1:1 from MaMohm/Portfolio) ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+
+  @include mobile-only {
+    padding: 0 1.5rem;
+  }
+}
+
+.d-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grid {
+  display: grid;
+  gap: 4rem;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+
+  @include mobile-only {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid_item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.section_title {
+  font-size: 4.2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  display: inline-block;
+  color: var(--text-dark);
+  font-family: $font-serif;
+  font-weight: 600;
+  text-align: center;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+  }
+
+  @include mobile-only {
+    font-size: 2.8rem;
+  }
+}
+
+.section_subtitle {
+  font-size: 2.4rem;
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+  font-family: $font-serif;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.2rem 2.4rem;
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-medium);
+  font-size: 1.4rem;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-heavy);
+    color: white;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &--secondary {
+    background: var(--bg-white);
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-light);
+
+    &:hover:not(:disabled) {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+
+    &:hover:not(:disabled) {
+      background: var(--bg-light);
+      color: var(--primary-color);
+      box-shadow: none;
+    }
+  }
+
+  &--danger {
+    background: transparent;
+    color: var(--error-color);
+    border: 1px solid var(--error-border);
+    box-shadow: none;
+
+    &:hover:not(:disabled) {
+      background: var(--error-bg);
+      color: var(--error-color);
+      box-shadow: none;
+    }
+  }
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 8rem 0;
+  position: relative;
+  scroll-margin-top: 7.5rem;
+}
+
+.section-header,
+.section_header {
+  text-align: center;
+  margin-bottom: 6rem;
+}
+
+/* ===== ANIMATIONS (1:1 from MaMohm/Portfolio) ===== */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* React state-driven scroll reveals (immune to re-renders & HMR) */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+
+  &--up {
+    transform: translateY(36px);
+  }
+
+  &--left {
+    transform: translateX(-48px);
+  }
+
+  &--right {
+    transform: translateX(48px);
+  }
+
+  &.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@for $i from 1 through 7 {
+  .reveal--delay-#{$i} {
+    transition-delay: #{$i * 0.08}s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== FORM CONTROLS (CSP-clean) ===== */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+.field-label {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.field-input,
+.field-textarea,
+.field-select {
+  width: 100%;
+  min-height: 4.4rem;
+  padding: 1rem 1.4rem;
+  background: var(--bg-white);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1.5rem;
+  transition: var(--transition);
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.18);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--error-color);
+  }
+}
+
+.field-textarea {
+  min-height: 12rem;
+  resize: vertical;
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.35rem;
+  color: var(--error-color);
+  margin: 0;
+}
+
+.status-banner {
+  padding: 1.2rem 1.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 1.45rem;
+  text-align: left;
+
+  &--success {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-color);
+  }
+
+  &--error {
+    background: var(--error-bg);
+    border-color: var(--error-border);
+    color: var(--error-color);
+  }
+}
+
+/* ===== UTILITIES ===== */
+.hide {
+  display: none !important;
+}
+
+.show {
+  display: block !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Quantized classic progress bar widths (animate from 0% when scrolled into view) */
+.progressbar:not(.is-visible) .bar {
+  width: 0%;
+}
+
+@for $step from 1 through 20 {
+  $pct: $step * 5;
+  .progressbar.is-visible .bar--#{$pct} {
+    width: #{$pct + '%'};
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @for $step from 1 through 20 {
+    $pct: $step * 5;
+    .progressbar .bar--#{$pct} {
+      width: #{$pct + '%'};
+    }
+  }
+}

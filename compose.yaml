@@ -1,0 +1,88 @@
+# Portfolio Classic Full-Stack deployment on shared Hostinger VPS:
+# Shared Caddy (/opt/edge) reaches the API on the dedicated project network
+# edge-portfolio-classic via the unique alias portfolio-classic-api.
+# Zero `ports:` entries: Docker-published ports bypass UFW.
+
+name: portfolio-classic
+
+x-logging: &logging
+  driver: journald
+  options:
+    tag: "portfolio-classic-{{.Name}}"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DB_SSL_CA: /etc/mysql-tls/ca.pem
+      UPLOAD_DIR: /var/lib/portfolio-uploads
+    volumes:
+      - ./.mysql-tls/ca.pem:/etc/mysql-tls/ca.pem:ro
+      - uploads_data:/var/lib/portfolio-uploads
+    networks:
+      edge:
+        aliases: [portfolio-classic-api]
+      db: {}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 200
+    logging: *logging
+
+  mysql:
+    image: mysql:9.7
+    restart: unless-stopped
+    env_file: .env.mysql
+    command:
+      - --ssl-ca=/etc/mysql-tls/ca.pem
+      - --ssl-cert=/etc/mysql-tls/server-cert.pem
+      - --ssl-key=/etc/mysql-tls/server-key.pem
+      - --tls-version=TLSv1.3
+      - --require-secure-transport=ON
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./.mysql-tls/ca.pem:/etc/mysql-tls/ca.pem:ro
+      - ./.mysql-tls/server-cert.pem:/etc/mysql-tls/server-cert.pem:ro
+      - ./.mysql-tls/server-key.pem:/etc/mysql-tls/server-key.pem:ro
+      - ./migrations/001_initial.sql:/docker-entrypoint-initdb.d/01-initial.sql:ro
+      - ./migrations/002_admin_sessions.sql:/docker-entrypoint-initdb.d/02-admin-sessions.sql:ro
+      - ./migrations/003_portfolio_cms.sql:/docker-entrypoint-initdb.d/03-portfolio-cms.sql:ro
+      - ./migrations/004_contact_company_status.sql:/docker-entrypoint-initdb.d/04-contact-company-status.sql:ro
+      - ./apps/api/src/db/grants.sql:/docker-entrypoint-initdb.d/99-grants.sql:ro
+    networks: [db]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    logging: *logging
+
+networks:
+  edge:
+    external: true
+    name: edge-portfolio-classic
+  db:
+    internal: true
+
+volumes:
+  db_data:
+  uploads_data:
