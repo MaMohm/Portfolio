@@ -1,4 +1,5 @@
 import { Reveal } from '@components/Reveal/Reveal'
+import { asset } from '@utils/asset'
 import './_services.scss'
 
 interface ClassicService {
@@ -96,7 +97,7 @@ export function Services() {
             {LEFT_SERVICES.map((svc, idx) => (
               <Reveal key={svc.id} direction="up" delayIndex={idx} className="service">
                 <div className="service_icon">
-                  <img src={svc.icon} alt={svc.alt} width={35} height={35} loading="lazy" />
+                  <img src={asset(svc.icon)} alt={svc.alt} width={35} height={35} loading="lazy" />
                 </div>
                 <div className="service_content">
                   <h3>{svc.title}</h3>
@@ -110,7 +111,7 @@ export function Services() {
             {RIGHT_SERVICES.map((svc, idx) => (
               <Reveal key={svc.id} direction="up" delayIndex={idx} className="service">
                 <div className="service_icon">
-                  <img src={svc.icon} alt={svc.alt} width={35} height={35} loading="lazy" />
+                  <img src={asset(svc.icon)} alt={svc.alt} width={35} height={35} loading="lazy" />
                 </div>
                 <div className="service_content">
                   <h3>{svc.title}</h3>

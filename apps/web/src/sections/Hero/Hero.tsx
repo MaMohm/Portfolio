@@ -1,4 +1,5 @@
 import { PROFILE } from '@data/portfolio'
+import { asset } from '@utils/asset'
 import './_hero.scss'
 
 export function Hero() {
@@ -23,7 +24,7 @@ export function Hero() {
           <div className="hero-right">
             <div className="hero-avatar">
               <img
-                src={PROFILE.avatarUrl}
+                src={asset(PROFILE.avatarUrl)}
                 alt="Photo de profil de Marwan Mohammad, développeur web Full-Stack"
                 width={300}
                 height={300}

@@ -32,7 +32,7 @@ const AdminDashboard = lazy(() =>
 export function App() {
   return (
     <LocaleProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
         <a href="#main-content" className="skip-link">
           Aller au contenu principal
         </a>

@@ -6,6 +6,7 @@ import {
   type ProjectRecord,
 } from '@data/portfolio'
 import { useDialogFocus } from '@hooks/useDialogFocus'
+import { asset } from '@utils/asset'
 import { Reveal } from '@components/Reveal/Reveal'
 import { SkeletonCard } from '@components/Skeleton/Skeleton'
 import './_portfolio.scss'
@@ -102,7 +103,7 @@ export function Portfolio({ projects, certificates, loading }: PortfolioProps) {
                   <div className="card">
                     <div className="card_media_wrap">
                       <img
-                        src={project.image_url || '/images/case-safad.webp'}
+                        src={asset(project.image_url || '/images/case-safad.webp')}
                         alt={`Capture du projet ${project.title_fr}`}
                         className="card_image"
                         width={600}
@@ -161,7 +162,7 @@ export function Portfolio({ projects, certificates, loading }: PortfolioProps) {
                   <div className="card certificate-card">
                     <div className="card_media_wrap">
                       <img
-                        src={cert.image_url}
+                        src={asset(cert.image_url)}
                         alt={`Certificat ${cert.title}`}
                         className="card_image certificate-image"
                         width={480}
@@ -243,7 +244,7 @@ export function Portfolio({ projects, certificates, loading }: PortfolioProps) {
 
             {selected.image_url && (
               <img
-                src={selected.image_url}
+                src={asset(selected.image_url)}
                 alt={selected.title_fr}
                 className="modal-panel__image"
               />

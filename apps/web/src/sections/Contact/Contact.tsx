@@ -4,6 +4,7 @@ import { AlertCircle, Mail, Send } from 'lucide-react'
 import { PROFILE } from '@data/portfolio'
 import { apiJson } from '@services/apiClient'
 import { solveAltchaChallenge, type AltchaChallenge } from '@utils/altchaSolver'
+import { asset } from '@utils/asset'
 import { Reveal } from '@components/Reveal/Reveal'
 import './_contact.scss'
 
@@ -117,7 +118,7 @@ export function Contact() {
       <Reveal direction="up" className="container">
         <div className="section_header">
           <img
-            src="/images/sectors/headset-solid.svg"
+            src={asset('/images/sectors/headset-solid.svg')}
             alt="Icône contact"
             width={35}
             height={35}
@@ -143,7 +144,7 @@ export function Contact() {
             rel="noopener noreferrer"
             className="contact_card"
           >
-            <img src="/images/social/icons8-linkedin.svg" alt="LinkedIn" width={28} height={28} />
+            <img src={asset('/images/social/icons8-linkedin.svg')} alt="LinkedIn" width={28} height={28} />
             <strong>LinkedIn</strong>
             <span>Profil Professionnel</span>
           </a>
@@ -154,7 +155,7 @@ export function Contact() {
             rel="noopener noreferrer"
             className="contact_card"
           >
-            <img src="/images/social/icons8-github.svg" alt="GitHub" width={28} height={28} />
+            <img src={asset('/images/social/icons8-github.svg')} alt="GitHub" width={28} height={28} />
             <strong>GitHub</strong>
             <span>Mes Projets &amp; Code</span>
           </a>

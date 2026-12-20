@@ -1,4 +1,5 @@
 import { PROFILE } from '@data/portfolio'
+import { asset } from '@utils/asset'
 import { Reveal } from '@components/Reveal/Reveal'
 import './_about.scss'
 
@@ -11,7 +12,7 @@ export function About() {
             <img
               width={560}
               height={453}
-              src={PROFILE.avatarUrl}
+              src={asset(PROFILE.avatarUrl)}
               alt="Portrait professionnel de Marwan Mohammad"
               loading="lazy"
             />

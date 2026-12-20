@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { PROFILE } from '@data/portfolio'
+import { asset } from '@utils/asset'
 import './_footer.scss'
 
 export function Footer() {
@@ -21,7 +22,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                 >
                   <img
-                    src="/images/social/icons8-linkedin.svg"
+                    src={asset('/images/social/icons8-linkedin.svg')}
                     alt="LinkedIn"
                     width={35}
                     height={35}
@@ -37,7 +38,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                 >
                   <img
-                    src="/images/social/icons8-github.svg"
+                    src={asset('/images/social/icons8-github.svg')}
                     alt="GitHub"
                     width={35}
                     height={35}
