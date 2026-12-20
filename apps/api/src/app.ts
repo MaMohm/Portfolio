@@ -38,7 +38,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   const app = Fastify({
     logger: options.logger ?? true,
-    // Exact 1-hop trustProxy behind shared Caddy (Fastify 5 fails closed on numeric 1)
+    // Trust only the first proxy hop (Caddy)
     trustProxy: (_address: string, hop: number) => hop === 0,
     bodyLimit: 64 * 1024,
   })

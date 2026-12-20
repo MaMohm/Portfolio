@@ -1,6 +1,3 @@
-// Trilingual portfolio content merged from marwandev.com / marwan-portfolio
-// Combined with classic portfolio certificates and visual layout structure.
-
 export type Locale = 'fr' | 'en' | 'ar'
 export type Dir = 'ltr' | 'rtl'
 

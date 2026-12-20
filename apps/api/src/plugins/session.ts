@@ -31,7 +31,6 @@ declare module 'fastify' {
 
 /**
  * MySQL-backed admin session store (stores SHA-256 token hash only).
- * Falls back gracefully when admin_sessions table is purged periodically.
  */
 export default fp(function sessionPlugin(app: FastifyInstance): void {
   const secret = requiredEnv('ADMIN_SESSION_SECRET')

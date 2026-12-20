@@ -1,6 +1,6 @@
 @use '../abstracts' as *;
 
-/* ===== LAYOUT COMPONENTS & ANIMATIONS (1:1 from MaMohm/Portfolio) ===== */
+/* ===== LAYOUT COMPONENTS & ANIMATIONS ===== */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -153,7 +153,7 @@ section {
   margin-bottom: 6rem;
 }
 
-/* ===== ANIMATIONS (1:1 from MaMohm/Portfolio) ===== */
+/* ===== ANIMATIONS ===== */
 @keyframes slideIn {
   from {
     opacity: 0;
@@ -180,7 +180,7 @@ section {
   animation: fadeInUp 0.6s ease-out forwards;
 }
 
-/* React state-driven scroll reveals (immune to re-renders & HMR) */
+/* Scroll reveal states */
 .reveal {
   opacity: 0;
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -218,7 +218,7 @@ section {
   }
 }
 
-/* ===== FORM CONTROLS (CSP-clean) ===== */
+/* ===== FORM CONTROLS ===== */
 .field-group {
   display: flex;
   flex-direction: column;
@@ -311,7 +311,7 @@ section {
   text-align: right;
 }
 
-/* Quantized classic progress bar widths (animate from 0% when scrolled into view) */
+/* Progress bar widths */
 .progressbar:not(.is-visible) .bar {
   width: 0%;
 }

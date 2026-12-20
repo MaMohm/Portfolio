@@ -24,7 +24,7 @@ export function adminAnalyticsRoutes(app: FastifyInstance): void {
 
     const days = DAYS_BY_RANGE[parsed.data.range]
 
-    // Aggregated queries in parallel (zero N+1 queries)
+    // Run both aggregate queries in parallel
     const [[msgStats], [cmsStats]] = await Promise.all([
       app.db.execute<RowDataPacket[]>(
         `SELECT
