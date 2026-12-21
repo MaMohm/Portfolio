@@ -1,403 +1,561 @@
-/* ===== PORTFOLIO & CERTIFICATES SECTION ===== */
-.portfolio {
-  background: white;
-  padding: 8rem 0;
-}
+/* ===== PORTFOLIO — case studies inside the site (v2 dark, one neon accent) ===== */
+.pf {
+  --pf-fg: #f4f4f5;
+  --pf-muted: #a1a1aa; // 7.6:1 on the background
+  --pf-soft: #d4d4d8; // 13:1
+  --pf-line: #27272a;
+  --pf-panel: #111114;
 
-.portfolio-filters {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 4rem 0;
-  display: flex;
-  justify-content: center;
-  gap: 0;
-  background: var(--bg-light);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: var(--shadow-light);
-
-  @include mobile-only {
-    flex-direction: column;
-    gap: 0;
-    border-radius: 8px;
-  }
-
-  li {
-    flex: 1;
-    margin: 0;
-  }
-}
-
-.filter-btn {
-  color: var(--text-dark);
-  background: var(--bg-light);
-  display: block;
-  width: 100%;
-  border: none;
-  text-align: center;
-  padding: 1.5rem 2rem;
-  font-weight: 500;
-  font-size: 1.4rem;
-  transition: var(--transition);
-  border-right: 1px solid #e9ecef;
-  text-transform: capitalize;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-    transition: left 0.5s ease;
-  }
-
-  &:hover::before,
-  &.active::before {
-    left: 100%;
-  }
-
-  &:hover,
-  &.active {
-    color: white;
-    background: var(--primary-color);
-    transform: translateY(-2px);
-  }
-
-  @include mobile-only {
-    padding: 1.2rem;
-    font-size: 1.3rem;
-    border-right: none;
-    border-bottom: 1px solid #e9ecef;
-    border-radius: 0;
-  }
-}
-
-.portfolio-filters li:last-child .filter-btn {
-  border-right: none;
-
-  @include mobile-only {
-    border-bottom: none;
-    border-radius: 0 0 8px 8px;
-  }
-}
-
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2.5rem;
-  margin-top: 4rem;
-
-  @include mobile-only {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  @include desktop-up {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.certificates-heading {
-  text-align: center;
-  font-size: 2.5rem;
-  margin-top: 5rem;
-  margin-bottom: 3rem;
-  color: var(--text-dark);
-}
-
-.certificates-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 3rem;
-  margin-top: 3rem;
-
-  @include mobile-only {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  @include desktop-up {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  padding-block: 10rem;
+  padding-inline: 2rem;
+  background: var(--ink);
+  color: var(--pf-fg);
+  border-top: 1px solid var(--pf-line);
 
   @include wide-up {
-    grid-template-columns: repeat(3, 1fr);
+    padding-block: 14rem;
+    padding-inline: 5rem;
   }
-}
 
-.portfolio-item {
-  opacity: 1;
-  transform: scale(1);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-
-  &.hide {
-    opacity: 0;
-    transform: scale(0.8);
-    pointer-events: none;
-  }
-}
-
-.card {
-  background: white;
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-light);
-  transition: var(--transition);
-  position: relative;
-  border: 1px solid var(--border-color);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-heavy);
-
-    .card_image {
-      transform: scale(1.05);
-    }
-
-    .card_overlay {
-      opacity: 1;
+  button,
+  a {
+    &:focus-visible {
+      outline: 3px solid var(--neon);
+      outline-offset: 3px;
     }
   }
 }
 
-.card_media_wrap {
-  position: relative;
+// no page scroll behind an open case study
+body.pf-lock {
   overflow: hidden;
 }
 
-.card_image {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  transition: transform 0.3s ease;
+.pf_inner {
+  max-width: 128rem;
+  margin-inline: auto;
 }
 
-.card_inner {
-  padding: 2rem;
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-
-  @include mobile-only {
-    padding: 1.5rem;
-  }
-}
-
-.card_title {
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: var(--text-dark);
-  margin-bottom: 0.8rem;
-  background: none;
-  padding: 0;
-  text-align: left;
-  text-transform: none;
-  line-height: 1.3;
-
-  @include mobile-only {
-    font-size: 1.6rem;
-  }
-}
-
-.category {
-  color: var(--primary-color);
+.pf_eyebrow {
+  margin-bottom: 3.2rem;
+  font-family: $font-mono;
   font-size: 1.3rem;
-  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin: 0 0 0.8rem 0;
-}
-
-.card_summary {
-  font-size: 1.45rem;
-  color: var(--text-light);
-  margin-bottom: 1.2rem;
-}
-
-.card_date {
-  font-size: 1.3rem;
-  color: var(--text-light);
-  margin-top: 0.4rem;
-}
-
-.card_skills {
-  margin-top: auto;
-  padding-top: 0.8rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  color: var(--pf-muted);
 
   span {
-    background: linear-gradient(45deg, #667eea, #764ba2);
-    color: white;
-    padding: 0.25rem 0.8rem;
-    border-radius: 10px;
-    font-size: 1.15rem;
-    font-weight: 500;
+    color: var(--neon);
   }
 }
 
-.card_overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(102, 126, 234, 0.9);
+.pf_title {
+  font-family: $font-sans;
+  font-size: clamp(3.4rem, 5.4vw, 7.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--pf-fg);
+}
+
+.pf_dot {
+  color: var(--neon);
+}
+
+.pf_lead {
+  margin-top: 2.4rem;
+  font-size: 1.7rem;
+  color: var(--pf-muted);
+}
+
+/* ---- project cards ---- */
+.pf_grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4.8rem 3.2rem;
+  margin: 6.4rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include desktop-up {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pf_card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.pf_open {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  cursor: pointer;
+  border-radius: 1.2rem;
+}
+
+// fake browser window
+.pf_browser,
+.pf_frame {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--pf-line);
+  border-radius: 1.2rem;
+  background: var(--pf-panel);
+}
+
+.pf_bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1.2rem;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  backdrop-filter: blur(5px);
+  gap: 0.6rem;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--pf-line);
 
-  a,
-  button {
-    color: white;
-    font-size: 2.4rem;
-    font-weight: bold;
-    text-decoration: none;
-    background: rgba(255, 255, 255, 0.2);
-    width: 60px;
-    height: 60px;
+  i {
+    width: 1rem;
+    height: 1rem;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition);
-    backdrop-filter: blur(10px);
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    cursor: pointer;
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.3);
-      transform: scale(1.1);
-      color: white;
-    }
+    background: #3f3f46;
   }
 }
 
-/* ===== CERTIFICATE WATERMARK ===== */
-.certificate-card {
-  position: relative;
+.pf_host {
+  margin-inline-start: 1rem;
+  padding: 0.3rem 1.2rem;
+  border-radius: 999px;
+  background: #1c1c21;
+  font-family: $font-mono;
+  font-size: 1.2rem;
+  color: var(--pf-muted);
+}
+
+// card preview: the page slowly scrolls on hover / focus
+.pf_screen {
+  display: block;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  user-select: none;
 
-  &:hover .watermark {
-    color: rgba(255, 255, 255, 0.9);
-    background: rgba(102, 126, 234, 0.25);
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: object-position 5s ease-in-out;
   }
 }
 
-.certificate-image {
-  transition: transform 0.3s ease;
+.pf_open:hover .pf_screen img,
+.pf_open:focus-visible .pf_screen img {
+  object-position: bottom;
 }
 
-.watermark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-45deg);
-  background: rgba(102, 126, 234, 0.15);
-  color: rgba(102, 126, 234, 0.6);
-  font-size: 1.4rem;
-  font-weight: bold;
-  padding: 8px 16px;
-  border: 2px solid rgba(102, 126, 234, 0.3);
-  border-radius: 6px;
-  pointer-events: none;
-  user-select: none;
-  z-index: 2;
-  font-family: $font-sans;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-  letter-spacing: 1px;
-  white-space: nowrap;
+.pf_open:hover .pf_browser,
+.pf_open:focus-visible .pf_browser {
+  border-color: var(--neon);
+}
 
-  @include mobile-only {
-    font-size: 1.1rem;
-    padding: 6px 12px;
+.pf_meta {
+  font-family: $font-mono;
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.pf_name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: clamp(2.2rem, 2.4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--pf-fg);
+}
+
+.pf_badge {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--neon);
+  border-radius: 999px;
+  font-family: $font-mono;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+
+.pf_pitch {
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--pf-soft);
+}
+
+.pf_more {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--pf-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--neon);
+  text-underline-offset: 0.4rem;
+
+  .pf_open:hover & {
+    color: var(--neon);
   }
 }
 
-.portfolio-cta {
-  text-align: center;
-  margin-top: 4rem;
+.pf_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.4rem 1.1rem;
+    border: 1px solid var(--pf-line);
+    border-radius: 999px;
+    font-size: 1.3rem;
+    color: var(--pf-soft);
+  }
 }
 
-/* Modal dialog for project case study details */
-.modal-backdrop {
+/* ---- certificates ---- */
+.pf_certs {
+  margin-top: 8rem;
+  padding-top: 4rem;
+  border-top: 1px solid var(--pf-line);
+}
+
+.pf_certs-title {
+  font-family: $font-mono;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.pf_cert-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 2rem;
+  margin: 2.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf_cert {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 0.8rem;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border: 1px solid var(--pf-line);
+    border-radius: 0.8rem;
+    filter: grayscale(0.6);
+    transition:
+      filter 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    filter: none;
+    border-color: var(--neon);
+  }
+}
+
+.pf_cert-name {
+  margin-top: 0.4rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--pf-fg);
+}
+
+.pf_cert-meta {
+  font-size: 1.3rem;
+  color: var(--pf-muted);
+}
+
+/* ---- the case study window ---- */
+.pf_backdrop {
   position: fixed;
   inset: 0;
   z-index: $z-modal;
-  background: rgba(44, 62, 80, 0.72);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
+  display: grid;
+  place-items: center;
+  padding: 1.6rem;
+  background: rgb(5 5 7 / 0.85);
+  backdrop-filter: blur(6px);
+  animation: pf-fade 0.25s ease both;
 }
 
-.modal-panel {
-  position: relative;
-  width: min(100%, 64rem);
-  max-height: 90vh;
-  overflow-y: auto;
-  background: var(--bg-white);
-  color: var(--text-dark);
-  border-radius: var(--border-radius);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-heavy);
-  padding: 3rem;
+.pf_scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
 
-  &__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
+.pf_dialog {
+  position: relative;
+  z-index: 1;
+  width: min(120rem, 100%);
+  max-height: calc(100svh - 3.2rem);
+  margin: 0;
+  padding: 2.4rem;
+  overflow: auto;
+  border: 1px solid var(--pf-line);
+  border-radius: 1.6rem;
+  background: var(--ink);
+  color: var(--pf-fg);
+  animation: pf-rise 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @include desktop-up {
+    padding: 3.2rem;
   }
 
-  &__close {
-    width: 4rem;
-    height: 4rem;
-    border-radius: 50%;
-    border: 1px solid var(--border-color);
-    background: var(--bg-light);
-    color: var(--text-dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: var(--transition);
+  &.is-cert {
+    width: min(80rem, 100%);
+  }
+}
 
-    &:hover {
-      background: var(--primary-color);
-      color: white;
-      border-color: var(--primary-color);
+.pf_close {
+  position: absolute;
+  top: 1.6rem;
+  inset-inline-end: 1.6rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 1px solid var(--pf-line);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--pf-fg);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--neon);
+    color: var(--neon);
+  }
+}
+
+.pf_study {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.2rem;
+
+  @include wide-up {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+  }
+}
+
+.pf_devices {
+  display: inline-flex;
+  min-width: 0;
+  gap: 0.4rem;
+  margin-bottom: 1.6rem;
+  padding: 0.4rem;
+  border: 1px solid var(--pf-line);
+  border-radius: 999px;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 4rem;
+    padding: 0 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-size: 1.4rem;
+    color: var(--pf-muted);
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: var(--neon);
+      color: var(--ink);
+      font-weight: 600;
     }
   }
+}
 
-  &__image {
+.pf_frame {
+  margin-inline: auto;
+
+  &.is-mobile {
+    width: min(39rem, 100%);
+    border-radius: 2.4rem;
+  }
+}
+
+// the full page, scrollable inside the frame
+.pf_scroll {
+  height: min(62svh, 64rem);
+  padding: 0; // it is a <section>: cancel the global section padding
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  img {
+    display: block;
     width: 100%;
-    height: 280px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 1.8rem;
+    height: auto;
+  }
+}
+
+.pf_study-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding-top: 0.4rem;
+
+  @include wide-up {
+    padding-top: 6rem; // line up with the frame, under the device buttons
   }
 
-  &__footer {
+  .pf_badge {
+    align-self: flex-start;
+  }
+}
+
+.pf_study-title {
+  padding-inline-end: 5.6rem; // room for the close button
+  font-family: $font-sans;
+  font-size: clamp(2.6rem, 3vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--pf-fg);
+}
+
+.pf_study-pitch {
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--pf-soft);
+}
+
+.pf_label {
+  margin-top: 1.2rem;
+  font-family: $font-mono;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+
+.pf_did {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-inline-start: 2rem;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--pf-fg);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0.75em;
+      width: 0.8rem;
+      height: 2px;
+      background: var(--neon);
+    }
+  }
+}
+
+.pf_note {
+  font-size: 1.3rem;
+  color: var(--pf-muted);
+}
+
+.pf_live {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.8rem;
+  min-height: 4.4rem;
+  margin-top: 1.2rem;
+  padding: 0 2rem;
+  border-radius: 999px;
+  background: var(--neon);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+
+  &:hover {
+    background: #d8ff70;
+  }
+}
+
+.pf_cert-view {
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.8rem;
+  }
+
+  figcaption {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1.2rem;
-    margin-top: 2rem;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1.6rem;
+  }
+}
+
+@keyframes pf-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf_screen img,
+  .pf_cert img {
+    transition: none;
+  }
+
+  .pf_backdrop,
+  .pf_dialog {
+    animation: none;
   }
 }
