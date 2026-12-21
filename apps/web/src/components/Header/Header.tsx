@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { Download } from 'lucide-react'
 import { PROFILE } from '@data/portfolio'
+import { asset } from '@utils/asset'
 import './_header.scss'
 
 export function Header() {
@@ -79,6 +81,11 @@ export function Header() {
         </nav>
 
         <div className="right">
+          {/* CV in one click from anywhere on the page */}
+          <a className="cv-btn" href={asset(PROFILE.cvUrl)} download aria-label="Télécharger mon CV (PDF)">
+            <Download size={16} aria-hidden="true" />
+            <span>CV</span>
+          </a>
 
           <button
             type="button"
