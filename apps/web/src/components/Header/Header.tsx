@@ -12,7 +12,7 @@ export function Header() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 100)
     const onResize = () => {
-      if (window.innerWidth >= 750) setMenuOpen(false)
+      if (window.innerWidth >= 1025) setMenuOpen(false)
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false)

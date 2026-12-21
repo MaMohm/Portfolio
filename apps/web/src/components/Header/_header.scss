@@ -55,7 +55,8 @@
     display: flex;
   }
 
-  @include desktop-up {
+  // full link bar from 1025px; below that the burger menu (links did not fit on tablets)
+  @include wide-up {
     display: flex !important;
     position: static;
     height: auto;
@@ -110,7 +111,7 @@
     }
   }
 
-  @include desktop-up {
+  @include wide-up {
     display: flex;
     gap: 3.2rem;
 
@@ -122,6 +123,8 @@
       font-size: 1.3rem;
       font-weight: 500;
       letter-spacing: 0.12em;
+      white-space: nowrap;
+
       text-transform: uppercase;
       color: #a1a1aa;
 
@@ -148,7 +151,7 @@
   z-index: $z-burger;
   position: relative;
 
-  @include desktop-up {
+  @include wide-up {
     display: none;
   }
 
