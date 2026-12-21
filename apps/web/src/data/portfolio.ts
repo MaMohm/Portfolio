@@ -309,7 +309,7 @@ export const DEFAULT_PROJECTS: ProjectRecord[] = [
     category: 'ecommerce',
     status: 'demo',
     period: '2026',
-    stack: ['React', 'Node.js', 'SQL', 'E-commerce', 'RGPD / GDPR'],
+    stack: ['React', 'SCSS', 'Node.js', 'MySQL'],
     image_url: '/images/case-pharmacy.webp',
     live_url: 'https://pharmacy.safad.eu/',
     github_url: 'https://github.com/MaMohm',

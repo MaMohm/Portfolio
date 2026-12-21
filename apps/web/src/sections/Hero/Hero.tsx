@@ -1,38 +1,45 @@
+import { ArrowDown } from 'lucide-react'
 import { PROFILE } from '@data/portfolio'
 import { asset } from '@utils/asset'
+import { HeroSocials } from './HeroSocials'
 import './_hero.scss'
 
+// Layout idea: 21st.dev "Minimalist Hero" — rewritten in SCSS, dark + one neon accent.
 export function Hero() {
   return (
-    <section id="hero" className="hero">
-      <div className="container">
-        <div className="grid">
-          <div className="hero_left">
-            <span>Développeur Web Full-Stack · Strasbourg</span>
-            <h1>
-              Bonjour, je suis <span className="name">{PROFILE.brand}</span>
-            </h1>
-            <p className="hero-description">
-              Développeur Web Full-Stack spécialisé en React, Angular, TypeScript, Node.js,
-              PHP/Symfony, MySQL, Linux, Docker et Cloudflare — appuyé par 13 ans en support IT
-              N1/N2 et maintenance matérielle/logicielle.
-            </p>
-            <a href="#contact" className="btn" aria-label="Contactez Marwan Mohammad">
-              Contactez-moi
-            </a>
-          </div>
-          <div className="hero-right">
-            <div className="hero-avatar">
-              <img
-                src={asset(PROFILE.avatarUrl)}
-                alt="Photo de profil de Marwan Mohammad, développeur web Full-Stack"
-                width={300}
-                height={300}
-                loading="eager"
-              />
-            </div>
-          </div>
+    <section id="hero" className="hero" aria-labelledby="hero-title">
+      <div className="hero_inner">
+        <div className="hero_text">
+          <p className="hero_desc">
+            React, TypeScript, Node.js, PHP/Symfony et Docker — appuyé par 13 ans en
+            support IT et maintenance.
+          </p>
+          <a href="#portfolio" className="hero_link">
+            Voir mes projets <ArrowDown aria-hidden="true" size={16} />
+          </a>
         </div>
+
+        <div className="hero_visual">
+          <span className="hero_circle" aria-hidden="true" />
+          <img
+            className="hero_photo"
+            src={asset(PROFILE.avatarUrl)}
+            alt="Marwan Mohammad, développeur web Full-Stack"
+            width={996}
+            height={920}
+            loading="eager"
+            fetchPriority="high"
+          />
+        </div>
+
+        <h1 id="hero-title" className="hero_title">
+          <span className="hero_title-sm">Développeur Web</span>
+          Marwan<span className="hero_dot">.</span>
+        </h1>
+      </div>
+
+      <div className="hero_bottom">
+        <HeroSocials />
       </div>
     </section>
   )

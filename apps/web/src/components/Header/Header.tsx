@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { PROFILE } from '@data/portfolio'
-import { asset } from '@utils/asset'
 import './_header.scss'
 
 export function Header() {
@@ -36,7 +35,7 @@ export function Header() {
 
   const navItems = [
     { href: '#hero', label: 'Accueil', aria: "Aller à l'accueil" },
-    { href: '#about', label: 'À.propos', aria: 'Aller à la section à propos' },
+    { href: '#about', label: 'À propos', aria: 'Aller à la section à propos' },
     { href: '#services', label: 'Services', aria: 'Aller aux services' },
     { href: '#experience', label: 'Parcours', aria: 'Aller au parcours professionnel' },
     { href: '#skills', label: 'Compétences', aria: 'Aller aux compétences' },
@@ -45,10 +44,12 @@ export function Header() {
   ]
 
   return (
-    <header className={`header${scrolled ? ' scrolled' : ''}`}>
+    <header className={`header${scrolled || !isHome ? ' scrolled' : ''}`}>
       <div className="container d-flex">
         <Link to="/" className="logo" onClick={() => setMenuOpen(false)}>
-          {PROFILE.brand}
+          {PROFILE.brand.split('.')[0]}
+          <span className="logo_dot">.</span>
+          {PROFILE.brand.split('.').slice(1).join('.')}
         </Link>
 
         <nav className={`nav${menuOpen ? ' active' : ''}`} aria-label="Navigation principale">
@@ -78,40 +79,6 @@ export function Header() {
         </nav>
 
         <div className="right">
-          <ul className="header_socials_icon">
-            <li className="icons">
-              <a
-                href={PROFILE.linkedinUrl}
-                aria-label="Profil LinkedIn de Marwan Mohammad"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={asset('/images/social/icons8-linkedin.svg')}
-                  alt="LinkedIn"
-                  width={35}
-                  height={35}
-                  loading="lazy"
-                />
-              </a>
-            </li>
-            <li className="icons">
-              <a
-                href={PROFILE.githubUrl}
-                aria-label="Profil GitHub de Marwan Mohammad"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={asset('/images/social/icons8-github.svg')}
-                  alt="GitHub"
-                  width={35}
-                  height={35}
-                  loading="lazy"
-                />
-              </a>
-            </li>
-          </ul>
 
           <button
             type="button"

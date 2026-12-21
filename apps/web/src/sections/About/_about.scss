@@ -1,26 +1,181 @@
-/* ===== ABOUT SECTION ===== */
+/* ===== ABOUT — "Le Manifeste": big statement + 3 facts (v2 dark) ===== */
 .about {
-  padding: 8rem 0;
-  background: var(--bg-light);
+  --about-fg: #f4f4f5;
+  --about-muted: #a1a1aa; // 7.6:1 on the background
+  --about-line: #27272a;
 
-  .grid {
-    align-items: center;
+  padding: 10rem 2rem;
+  background: var(--ink);
+  color: var(--about-fg);
+  border-top: 1px solid var(--about-line);
+
+  @include wide-up {
+    padding: 14rem 5rem;
+  }
+}
+
+.about_inner {
+  max-width: 128rem;
+  margin: 0 auto;
+}
+
+/* ---- eyebrow ---- */
+.about_eyebrow {
+  margin-bottom: 3.2rem;
+  font-family: $font-mono;
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--about-muted);
+
+  span {
+    color: var(--neon);
+  }
+}
+
+/* ---- the statement ---- */
+.about_title {
+  max-width: 18ch;
+  font-family: $font-sans;
+  font-size: clamp(3.4rem, 5.4vw, 7.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--about-fg);
+}
+
+// "le web." is typed in once the section is on screen
+.about_type {
+  display: inline-block;
+  color: var(--neon);
+  clip-path: inset(0 100% 0 0);
+}
+
+.about.is-in .about_type {
+  animation: about-type 0.7s 0.4s steps(11, end) forwards;
+}
+
+.about_caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-inline-start: 0.08em;
+  vertical-align: -0.08em;
+  background: var(--neon);
+  animation: about-blink 1.1s steps(1) infinite;
+}
+
+/* ---- lead ---- */
+.about_lead {
+  max-width: 64rem;
+  margin-top: 3.2rem;
+  font-size: 1.7rem;
+  line-height: 1.7;
+  color: var(--about-muted);
+
+  strong {
+    color: var(--about-fg);
   }
 
-  .grid_item img {
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow-medium);
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
-  }
+  a {
+    color: var(--about-fg);
+    text-decoration: underline;
+    text-decoration-color: var(--neon);
+    text-underline-offset: 0.4rem;
 
-  .section_title {
-    text-align: left;
-
-    &::after {
-      left: 0;
-      transform: none;
+    &:hover {
+      color: var(--neon);
     }
+
+    &:focus-visible {
+      outline: 3px solid var(--neon);
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* ---- 4 facts ---- */
+.about_facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 6.4rem 0 0;
+  border-top: 1px solid var(--about-line);
+
+  @include desktop-up {
+    grid-template-columns: repeat(2, 1fr); // 2 x 2: the notes never get squeezed
+  }
+}
+
+.about_fact {
+  display: grid;
+  gap: 0.8rem;
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--about-line);
+
+  @include desktop-up {
+    gap: 1.2rem;
+    padding-block: 3.2rem;
+    padding-inline: 0 3.2rem;
+
+    &:nth-child(even) {
+      padding-inline-start: 3.2rem;
+      border-inline-start: 1px solid var(--about-line);
+    }
+  }
+
+  dt {
+    font-family: $font-mono;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--about-muted);
+  }
+
+  dd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0;
+  }
+}
+
+.about_value {
+  font-size: clamp(2.8rem, 3.4vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--about-fg);
+}
+
+// fixed-width digits only for the counter (tabular-nums also widens the hyphen in Inter)
+.about_num {
+  font-variant-numeric: tabular-nums;
+}
+
+.about_note {
+  font-size: 1.5rem;
+  color: var(--about-muted);
+}
+
+@keyframes about-type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes about-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about_type {
+    clip-path: none;
+  }
+
+  .about.is-in .about_type,
+  .about_caret {
+    animation: none;
   }
 }
