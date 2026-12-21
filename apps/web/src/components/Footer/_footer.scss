@@ -1,85 +1,186 @@
-/* ===== FOOTER ===== */
-.site-footer {
-  background: var(--text-dark);
-  color: white;
-  padding: 3rem 0;
-  text-align: center;
+/* ===== FOOTER — dark, three short columns, faint wordmark (v2) ===== */
+.ft {
+  --ft-fg: #f4f4f5;
+  --ft-muted: #a1a1aa; // 7.6:1 on the background
+  --ft-line: #27272a;
 
-  .grid {
+  padding-block: 8rem 3.2rem;
+  padding-inline: 2rem;
+  background: #070709;
+  color: var(--ft-fg);
+  border-top: 1px solid var(--ft-line);
+  overflow: hidden;
+
+  @include wide-up {
+    padding-inline: 5rem;
+  }
+
+  a,
+  button {
+    &:focus-visible {
+      outline: 3px solid var(--neon);
+      outline-offset: 3px;
+    }
+  }
+}
+
+.ft_inner {
+  max-width: 128rem;
+  margin-inline: auto;
+}
+
+.ft_top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+
+  @include desktop-up {
     grid-template-columns: repeat(3, 1fr);
-    align-items: center;
-    text-align: center;
-    gap: 2rem;
-
-    @include mobile-only {
-      grid-template-columns: 1fr;
-    }
   }
 
-  .grid_item {
-    align-items: center;
-    justify-content: center;
+  @include wide-up {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
 
-    p {
-      color: #bdc3c7;
-      margin: 0;
-      font-size: 1.4rem;
-    }
+.ft_brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  @include desktop-up {
+    grid-column: 1 / -1;
   }
 
-  .header_socials_icon {
+  @include wide-up {
+    grid-column: auto;
+  }
+}
+
+.ft_logo {
+  font-family: $font-sans;
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ft-fg);
+}
+
+.ft_dot {
+  color: var(--neon);
+}
+
+.ft_tagline {
+  font-size: 1.5rem;
+  color: var(--ft-muted);
+}
+
+.ft_mail {
+  align-self: flex-start;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ft-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--neon);
+  text-underline-offset: 0.4rem;
+
+  &:hover {
+    color: var(--neon);
+  }
+}
+
+.ft_label {
+  margin-bottom: 1.6rem;
+  font-family: $font-mono;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ft-muted);
+}
+
+.ft_col {
+  ul {
     display: flex;
-    justify-content: center;
-    gap: 1.5rem;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
     list-style: none;
   }
 
-  .icons {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #34495e;
-    transition: var(--transition);
-
-    a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
-
-    img {
-      width: 24px;
-      height: 24px;
-    }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.4rem; // comfortable tap target with the list gap
+    font-size: 1.5rem;
+    color: var(--ft-fg);
+    transition: color 0.2s ease;
 
     &:hover {
-      background: var(--primary-color);
-      transform: translateY(-2px);
-
-      img {
-        filter: brightness(0) invert(1);
-      }
+      color: var(--neon);
     }
   }
+}
 
-  .footer-legal-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.2rem;
-    margin-top: 0.8rem;
+// huge faint name at the bottom
+.ft_word {
+  margin-top: 6.4rem;
+  font-family: $font-sans;
+  font-size: clamp(6.4rem, 19vw, 26rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px #27272a;
+  user-select: none;
 
-    a {
-      color: #bdc3c7;
-      font-size: 1.3rem;
-      transition: var(--transition);
+  span {
+    color: var(--neon);
+    -webkit-text-stroke: 0;
+  }
+}
 
-      &:hover {
-        color: #ffffff;
-        text-decoration: underline;
-      }
-    }
+.ft_bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-top: 3.2rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--ft-line);
+  font-size: 1.4rem;
+  color: var(--ft-muted);
+}
+
+.ft_top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.4rem;
+  padding-inline: 1.8rem;
+  border: 1px solid #3f3f46;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 1.4rem;
+  color: var(--ft-fg);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    border-color: var(--neon);
+    color: var(--neon);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft_col a,
+  .ft_top-btn {
+    transition: none;
   }
 }

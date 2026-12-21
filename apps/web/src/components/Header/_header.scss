@@ -102,7 +102,8 @@
       transition: transform 0.25s ease;
     }
 
-    &:hover {
+    &:hover,
+    &.is-active {
       color: var(--neon);
 
       &::after {
@@ -130,6 +131,11 @@
 
       &:hover {
         color: #f4f4f5;
+      }
+
+      // the section being read: neon text and underline
+      &.is-active {
+        color: var(--neon);
       }
     }
   }

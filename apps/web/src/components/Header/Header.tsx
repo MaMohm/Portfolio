@@ -10,6 +10,39 @@ export function Header() {
   const isHome = location.pathname === '/'
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [activeId, setActiveId] = useState('hero')
+
+  // scroll spy: the link of the section being read stays neon
+  useEffect(() => {
+    if (!isHome) return
+    const ids = ['hero', 'about', 'services', 'experience', 'skills', 'portfolio', 'contact']
+    let raf = 0
+    const update = () => {
+      const line = window.innerHeight * 0.4 // the section crossing 40% of the screen wins
+      let current = 'hero'
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) current = id
+      }
+      // at the very bottom the last section is the one being read
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = ids[ids.length - 1]
+      }
+      setActiveId(current)
+    }
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [isHome])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 100)
@@ -62,6 +95,8 @@ export function Header() {
                   <a
                     href={item.href}
                     aria-label={item.aria}
+                    className={activeId === item.href.slice(1) ? 'is-active' : undefined}
+                    aria-current={activeId === item.href.slice(1) ? 'location' : undefined}
                     onClick={() => setMenuOpen(false)}
                   >
                     {item.label}
