@@ -20,6 +20,7 @@ export const PROFILE = {
   avatarUrl: '/images/avatar.png',
   linkedinUrl: 'https://www.linkedin.com/in/marwan-mohammad-q',
   githubUrl: 'https://github.com/MaMohm',
+  cvUrl: '/cv/marwan-mohammad-cv.pdf', // public/cv/: downloaded from the header and Contact
   siteUrl: 'https://marwandev.com',
   siteHost: 'marwandev.com',
   city: 'Strasbourg',

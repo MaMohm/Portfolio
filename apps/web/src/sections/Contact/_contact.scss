@@ -1,120 +1,423 @@
-/* ===== CONTACT SECTION ===== */
-.contact {
-  background: var(--bg-light);
-  padding: 8rem 0;
+/* ===== CONTACT — direct contact, no form (v2 dark, one neon accent) ===== */
+.ct {
+  --ct-fg: #f4f4f5;
+  --ct-muted: #a1a1aa; // 7.6:1 on the background
+  --ct-line: #27272a;
 
-  .section_header {
-    text-align: center;
-    margin-bottom: 4rem;
+  padding-block: 10rem;
+  padding-inline: 2rem;
+  background: var(--ink);
+  color: var(--ct-fg);
+  border-top: 1px solid var(--ct-line);
 
-    > img {
-      margin: 0 auto 2rem;
-      filter: invert(1);
-      background: var(--primary-color);
-      padding: 1rem;
-      border-radius: 50%;
-      width: 60px;
-      height: 60px;
+  @include wide-up {
+    padding-block: 14rem;
+    padding-inline: 5rem;
+  }
+
+  a,
+  button {
+    &:focus-visible {
+      outline: 3px solid var(--neon);
+      outline-offset: 3px;
     }
   }
 }
 
-.contact_cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 2rem;
-  text-align: center;
-  margin-bottom: 3rem;
+.ct_inner {
+  max-width: 128rem;
+  margin-inline: auto;
 }
 
-.contact_card {
-  background: white;
-  padding: 2.2rem;
-  border-radius: 8px;
-  text-decoration: none;
-  color: var(--text-dark);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  border: 1px solid var(--border-color);
-  transition: var(--transition);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.8rem;
-
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
-    border-color: var(--primary-color);
-  }
-
-  strong {
-    font-size: 1.7rem;
-    color: var(--text-dark);
-  }
+.ct_eyebrow {
+  margin-bottom: 3.2rem;
+  font-family: $font-mono;
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ct-muted);
 
   span {
-    font-size: 1.4rem;
-    color: var(--text-light);
+    color: var(--neon);
   }
 }
 
-.form {
-  max-width: 720px;
-  margin: 0 auto;
-  background: white;
-  padding: 4rem;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-light);
-  border: 1px solid var(--border-color);
+.ct_title {
+  font-family: $font-sans;
+  font-size: clamp(3.4rem, 5.4vw, 7.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ct-fg);
+}
+
+.ct_dot {
+  color: var(--neon);
+}
+
+.ct_lead {
+  margin-top: 2.4rem;
+  font-size: 1.7rem;
+  color: var(--ct-muted);
+}
+
+/* ---- e-mail + form: side by side on wide screens ---- */
+.ct_main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4.8rem;
+  margin-top: 6.4rem;
+
+  @include wide-up {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 6.4rem;
+  }
+}
+
+.ct_mail {
+  min-width: 0;
+}
+
+.ct_address {
+  display: inline-block;
+  max-width: 100%;
+  font-family: $font-sans;
+  font-size: clamp(2.4rem, 4.2vw, 4.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  color: var(--ct-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--neon);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--neon);
+  }
+}
+
+.ct_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 3.2rem;
+}
+
+.ct_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.8rem;
+  padding-inline: 2.4rem;
+  border: 1px solid #3f3f46;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ct-fg);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    border-color: var(--neon);
+    color: var(--neon);
+  }
+
+  &.is-primary {
+    border-color: var(--neon);
+    background: var(--neon);
+    color: var(--ink);
+
+    &:hover {
+      background: #d8ff70;
+      color: var(--ink);
+    }
+  }
+}
+
+.ct_live {
+  display: block;
+  min-height: 2rem;
+  margin-top: 1rem;
+  font-size: 1.3rem;
+  color: var(--neon);
+}
+
+/* ---- form ---- */
+.ct_form {
   display: flex;
   flex-direction: column;
-  gap: 1.8rem;
+  gap: 1.6rem;
+  padding: 2.4rem;
+  border: 1px solid var(--ct-line);
+  border-radius: 1.6rem;
+  background: #0f0f12;
 
-  @include mobile-only {
-    padding: 3rem 2rem;
+  @include desktop-up {
+    padding: 3.2rem;
   }
+}
 
-  &__row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.8rem;
+.ct_form-title {
+  font-family: $font-mono;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ct-muted);
+}
 
-    @include mobile-only {
-      grid-template-columns: 1fr;
-    }
+.ct_row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+
+  @include desktop-up {
+    grid-template-columns: 1fr 1fr;
   }
+}
 
-  &__consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
+.ct_field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  label {
     font-size: 1.4rem;
-    color: var(--text-light);
-    text-align: left;
-    cursor: pointer;
+    font-weight: 600;
+    color: var(--ct-fg);
+  }
 
-    input {
-      margin-top: 0.3rem;
-      width: 1.8rem;
-      height: 1.8rem;
-      flex-shrink: 0;
-      accent-color: var(--primary-color);
+  input,
+  textarea {
+    width: 100%;
+    min-height: 4.8rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid #3f3f46;
+    border-radius: 1rem;
+    background: var(--ink);
+    font: inherit;
+    font-size: 1.6rem; // 16px: no zoom on iOS focus
+    color: var(--ct-fg);
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: #52525b;
     }
 
-    a {
-      color: var(--primary-color);
-      text-decoration: underline;
+    &:focus-visible {
+      outline: 3px solid var(--neon);
+      outline-offset: 1px;
+      border-color: var(--neon);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: #f87171;
     }
   }
 
-  &__notice {
-    text-align: center;
-    margin-top: 1rem;
-    padding: 1.5rem;
-    background: #e3f2fd;
-    border-radius: 8px;
-    color: #1976d2;
-    font-size: 1.45rem;
-    margin-bottom: 0;
+  textarea {
+    resize: vertical;
+  }
+}
+
+.ct_error {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.3rem;
+  color: #fca5a5; // 9:1 on the panel
+}
+
+.ct_consent {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--ct-muted);
+
+  input {
+    flex: none;
+    width: 1.8rem;
+    height: 1.8rem;
+    margin-top: 0.1rem;
+    accent-color: var(--neon);
+  }
+
+  a {
+    color: var(--ct-fg);
+    text-decoration: underline;
+  }
+}
+
+.ct_note {
+  font-size: 1.3rem;
+  color: var(--ct-muted);
+}
+
+.ct_submit {
+  align-self: flex-start;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.ct_form-status {
+  display: block;
+  min-height: 2rem;
+  font-size: 1.4rem;
+
+  &.is-ok {
+    color: var(--neon);
+  }
+
+  &.is-error {
+    color: #fca5a5;
+  }
+}
+
+/* ---- LinkedIn · GitHub · CV ---- */
+.ct_links {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 4.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ct-line);
+
+  // tablets: 3 across; wide screens: stacked under the e-mail (half-width column)
+  @include desktop-up {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include wide-up {
+    grid-template-columns: 1fr;
+  }
+
+  li + li {
+    @include desktop-up {
+      border-inline-start: 1px solid var(--ct-line);
+    }
+
+    @include wide-up {
+      border-inline-start: 0;
+    }
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1.6rem;
+    padding: 2.4rem 0;
+    border-bottom: 1px solid var(--ct-line);
+    color: var(--ct-fg);
+    transition: color 0.2s ease;
+
+    @include desktop-up {
+      padding-inline: 2.4rem;
+    }
+
+    @include wide-up {
+      padding-inline: 0;
+    }
+
+    svg {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      color: var(--ct-muted);
+      transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+    }
+
+    &:hover {
+      color: var(--neon);
+
+      svg {
+        color: var(--neon);
+        transform: translate(0.2rem, -0.2rem);
+      }
+    }
+  }
+
+  li:first-child a {
+    @include desktop-up {
+      padding-inline-start: 0;
+    }
+  }
+}
+
+.ct_link-label {
+  font-size: clamp(2.2rem, 2.4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ct_link-meta {
+  font-size: 1.4rem;
+  color: var(--ct-muted);
+}
+
+/* ---- availability ---- */
+.ct_status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  margin-top: 4rem;
+  font-size: 1.5rem;
+  color: var(--ct-muted);
+
+  strong {
+    color: var(--ct-fg);
+  }
+}
+
+// small "online" dot
+.ct_pulse {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--neon);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--neon);
+    animation: ct-ping 1.8s ease-out infinite;
+  }
+}
+
+@keyframes ct-ping {
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct_pulse::after {
+    animation: none;
+  }
+
+  .ct_address,
+  .ct_btn,
+  .ct_links a,
+  .ct_links svg {
+    transition: none;
   }
 }
