@@ -1,77 +1,288 @@
-/* ===== EXPERIENCE SECTION ===== */
-.experience {
-  padding: 8rem 0;
-  background: var(--bg-white);
-  overflow-x: clip;
+/* ===== PARCOURS — centre timeline (v2 dark, one neon accent) ===== */
+.xp {
+  --xp-fg: #f4f4f5;
+  --xp-muted: #a1a1aa; // 7.6:1 on the background
+  --xp-soft: #d4d4d8; // 13:1
+  --xp-line: #27272a;
+  --xp-support: #71717a;
+  --xp-node: 1.6rem; // dot size
 
-  .experience_list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
+  padding-block: 10rem;
+  padding-inline: 2rem;
+  background: var(--ink);
+  color: var(--xp-fg);
+  border-top: 1px solid var(--xp-line);
+
+  @include wide-up {
+    padding-block: 14rem;
+    padding-inline: 5rem;
   }
 }
 
-.experience_card {
-  background: var(--bg-light);
-  border: 1px solid var(--border-color);
-  border-left: 4px solid var(--primary-color);
-  border-radius: var(--border-radius);
-  padding: 2.5rem;
-  box-shadow: var(--shadow-light);
-  transition: var(--transition);
+.xp_inner {
+  max-width: 128rem;
+  margin-inline: auto;
+}
+
+.xp_eyebrow {
+  margin-bottom: 3.2rem;
+  font-family: $font-mono;
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--xp-muted);
+
+  span {
+    color: var(--neon);
+  }
+}
+
+.xp_title {
+  font-family: $font-sans;
+  font-size: clamp(3.4rem, 5.4vw, 7.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--xp-fg); // the global h2 colour is dark
+}
+
+.xp_dot {
+  color: var(--neon);
+}
+
+.xp_lead {
+  margin-top: 2.4rem;
+  font-size: 1.7rem;
+  color: var(--xp-muted);
+}
+
+/* ---- timeline ---- */
+.xp_timeline {
+  position: relative;
+  margin: 6.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// one rail from the first dot to the last (::before) and its neon fill (::after), which grows
+// with the scroll: --xp-p and --xp-end are set in JS
+.xp_timeline::before,
+.xp_timeline::after {
+  content: '';
+  position: absolute;
+  top: 1.2rem;
+  height: calc(var(--xp-end, 100%) - 1.2rem);
+  inset-inline-start: calc(1.6rem - 1px);
+  width: 2px;
+  background: var(--xp-line);
+
+  @include desktop-up {
+    inset-inline-start: calc(50% - 1px);
+  }
+}
+
+.xp_timeline::after {
+  background: var(--neon);
+  box-shadow: 0 0 1.2rem rgb(198 255 61 / 0.5);
+  transform: scaleY(var(--xp-p, 0));
+  transform-origin: top;
+}
+
+// phone: line at the start edge | content
+.xp_item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 1.6rem;
+  padding-block-end: 4.8rem;
+
+  &:last-child {
+    padding-block-end: 0;
+  }
+
+  // desktop: card | line | date, alternating sides
+  @include desktop-up {
+    grid-template-columns: 1fr 8rem 1fr;
+    grid-template-rows: auto;
+    column-gap: 0;
+    padding-block-end: 8rem;
+
+  }
+}
+
+.xp_node {
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 1;
+  justify-self: center;
+  width: var(--xp-node);
+  height: var(--xp-node);
+  margin-top: 0.4rem;
+  border: 2px solid var(--xp-support);
+  border-radius: 50%;
+  background: var(--ink);
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+
+  .is-lit & {
+    border-color: var(--neon);
+    background: var(--neon);
+    box-shadow: 0 0 1.6rem rgb(198 255 61 / 0.6);
+  }
+
+  @include desktop-up {
+    grid-column: 2;
+  }
+}
+
+.xp_period {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: $font-mono;
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  line-height: 2.4rem;
+  color: var(--xp-muted);
+
+  .is-dev & {
+    color: var(--neon);
+  }
+
+  // desktop: the date sits on the other side of the line, large
+  @include desktop-up {
+    font-size: clamp(2rem, 2.2vw, 2.8rem);
+    letter-spacing: 0;
+    line-height: 1.2;
+
+    .xp_item:nth-child(odd) & {
+      grid-column: 3;
+      padding-inline-start: 0.8rem;
+    }
+
+    .xp_item:nth-child(even) & {
+      grid-column: 1;
+      justify-self: end;
+      padding-inline-end: 0.8rem;
+    }
+  }
+}
+
+.xp_card {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 0.8rem;
+  opacity: 0.35;
+  transform: translateY(1.6rem);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+  .is-lit & {
+    opacity: 1;
+    transform: none;
+  }
+
+  @include desktop-up {
+    grid-row: 1;
+    margin-top: 0;
+
+    .xp_item:nth-child(odd) & {
+      grid-column: 1;
+      text-align: end;
+      padding-inline-end: 0.8rem;
+    }
+
+    .xp_item:nth-child(even) & {
+      grid-column: 3;
+      padding-inline-start: 0.8rem;
+    }
+  }
+}
+
+.xp_track {
+  font-family: $font-mono;
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--xp-muted);
+
+  .is-dev & {
+    color: var(--neon);
+  }
+}
+
+.xp_job {
+  margin-top: 0.8rem;
+  font-family: $font-sans; // the global h3 is serif
+  font-size: clamp(2rem, 2vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--xp-fg);
+}
+
+.xp_org {
+  margin-top: 0.4rem;
+  font-size: 1.5rem;
+  color: var(--xp-muted);
+}
+
+.xp_text {
+  margin-top: 1.2rem;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--xp-soft);
+}
+
+.xp_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include desktop-up {
+    .xp_item:nth-child(odd) & {
+      justify-content: flex-end;
+    }
+  }
+
+  li {
+    padding: 0.4rem 1.1rem;
+    border: 1px solid var(--xp-line);
+    border-radius: 999px;
+    font-size: 1.3rem;
+    color: var(--xp-soft);
+  }
+}
+
+.xp_link {
+  display: inline-block;
+  margin-top: 1.6rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--xp-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--neon);
+  text-underline-offset: 0.4rem;
 
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-medium);
-    border-left-color: var(--secondary-color);
+    color: var(--neon);
   }
 
-  .experience_header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1rem;
+  &:focus-visible {
+    outline: 3px solid var(--neon);
+    outline-offset: 3px;
   }
+}
 
-  .experience_period {
-    display: inline-block;
-    background: var(--gradient-primary);
-    color: white;
-    padding: 0.4rem 1.2rem;
-    border-radius: 20px;
-    font-size: 1.3rem;
-    font-weight: 600;
-  }
-
-  .experience_org {
-    font-weight: 600;
-    color: var(--primary-color);
-    font-size: 1.5rem;
-  }
-
-  h3 {
-    font-size: 2.1rem;
-    margin-bottom: 0.8rem;
-  }
-
-  .experience_tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    list-style: none;
-    margin-top: 1.2rem;
-
-    li {
-      background: var(--bg-white);
-      border: 1px solid var(--border-color);
-      color: var(--text-dark);
-      padding: 0.3rem 1rem;
-      border-radius: 14px;
-      font-size: 1.3rem;
-      font-weight: 500;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .xp_node,
+  .xp_card {
+    transition: none;
   }
 }
