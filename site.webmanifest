@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "Marwan Mohammad — Full-Stack Developer",
+  "short_name": "Marwan Dev",
+  "description": "Portfolio of Marwan Mohammad, Full-Stack Web Developer in Strasbourg (React, Angular, TypeScript, Node.js, PHP/Symfony, SQL, Docker, Cloudflare).",
+  "lang": "fr",
+  "dir": "auto",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "categories": ["portfolio", "development", "technology"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
