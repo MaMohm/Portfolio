@@ -28,7 +28,7 @@ const JOBS: Job[] = [
     org: 'Safad.ai',
     place: 'Strasbourg',
     text: "Je définis les besoins, développe avec l'aide d'outils d'IA, relis et teste le code, puis déploie en production.",
-    tags: ['TypeScript', 'Node.js', 'MySQL', 'Docker', 'Linux', 'Cloudflare'],
+    tags: ['Angular', 'TypeScript', 'Node.js', 'MySQL', 'Docker', 'Linux', 'Cloudflare'],
   },
   {
     id: 'pharmacie',
@@ -37,7 +37,7 @@ const JOBS: Job[] = [
     title: 'E-commerce pharmacie',
     org: 'Projet personnel',
     text: 'Conçu et développé seul, du besoin à la mise en ligne.',
-    tags: ['React', 'SCSS', 'Node.js', 'MySQL'],
+    tags: ['React', 'SCSS', 'Node.js', 'MySQL', 'Stripe'],
     link: { href: '#portfolio', label: 'Voir le projet' },
   },
   {
