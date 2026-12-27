@@ -5,6 +5,7 @@ import { Header } from '@components/Header/Header'
 import { Footer } from '@components/Footer/Footer'
 import { PageSkeleton } from '@components/Skeleton/Skeleton'
 import { ErrorBoundary } from '@components/ErrorBoundary/ErrorBoundary'
+import { RouteScroll } from '@components/RouteScroll/RouteScroll'
 import { Home } from '@pages/Home'
 
 const LegalMentions = lazy(() =>
@@ -36,6 +37,7 @@ export function App() {
         <a href="#main-content" className="skip-link">
           Aller au contenu principal
         </a>
+        <RouteScroll />
         <Header />
         <ErrorBoundary>
           <Suspense fallback={<PageSkeleton />}>
