@@ -262,7 +262,13 @@
 
 .ct_note {
   font-size: 1.3rem;
+  line-height: 1.5;
   color: var(--ct-muted);
+
+  a {
+    color: var(--ct-fg);
+    text-decoration: underline;
+  }
 }
 
 .ct_submit {
