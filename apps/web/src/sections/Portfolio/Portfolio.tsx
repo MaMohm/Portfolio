@@ -57,7 +57,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       "Je développe avec l'aide d'outils d'IA, puis je relis et teste le code",
       'Je déploie et maintiens le site : Linux, Docker, Cloudflare',
     ],
-    stack: ['TypeScript', 'Node.js', 'MySQL', 'Docker', 'Linux', 'Cloudflare'],
+    stack: ['Angular', 'TypeScript', 'Node.js', 'MySQL', 'Docker', 'Linux', 'Cloudflare'],
     host: 'safad.ai',
     shots: {
       desktop: '/images/projects/safad-desktop.webp',

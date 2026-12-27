@@ -22,7 +22,7 @@ const STACKS: Stack[] = [
     label: 'Front-end',
     chip: 'Front',
     icon: CodeXml,
-    tools: ['React', 'TypeScript', 'SCSS', 'React Native', 'Figma'],
+    tools: ['React', 'Angular', 'TypeScript', 'SCSS', 'React Native', 'Figma'],
   },
   {
     id: 'back',

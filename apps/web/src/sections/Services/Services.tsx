@@ -14,7 +14,7 @@ const GROUPS: Group[] = [
   {
     label: 'Développement',
     title: 'Applications SaaS, web et mobile',
-    tags: ['React', 'TypeScript (typage strict)', 'Node.js', 'PHP'],
+    tags: ['React', 'Angular', 'TypeScript (typage strict)', 'Node.js', 'PHP'],
   },
   {
     label: 'Déploiement',
@@ -40,7 +40,7 @@ const GROUPS: Group[] = [
   {
     label: 'Formation',
     title: 'DWWM — M2i / CCI Campus',
-    tags: ['Meta Front-End', 'Meta Back-End', 'Meta Python', 'Microsoft Azure'],
+    tags: ['Meta Front-End', 'Meta Back-End', 'Meta Python', 'Azure Developer'],
   },
   {
     label: 'Support IT N1/N2',
