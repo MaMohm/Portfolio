@@ -8,6 +8,7 @@
   }
 
   &__title {
+    font-size: min(4.8rem, calc(14.5vw - 0.4rem)); // full size from 360px
     margin-bottom: 0.8rem;
   }
 
@@ -51,11 +52,24 @@
     font-size: 1.45rem;
     @include tabular-nums;
 
+    // three columns of whole words must fit a small phone
+    @media (max-width: 409px) {
+      font-size: 1.3rem;
+    }
+
+    @media (max-width: 329px) {
+      font-size: 1.2rem;
+    }
+
     th,
     td {
       text-align: left;
       padding: 1.2rem 1.4rem;
       border: 1px solid var(--border-color);
+
+      @media (max-width: 409px) {
+        padding: 0.8rem 0.6rem;
+      }
     }
 
     th {

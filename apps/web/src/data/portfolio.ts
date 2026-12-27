@@ -30,7 +30,6 @@ export const PROFILE = {
   siren: '949 421 515',
   siret: '949 421 515 00030',
   tvaMention: 'TVA non applicable, art. 293 B du CGI',
-  hostPhone: '+1 (888) 993-5273',
 } as const
 
 export interface ServiceItem {
