@@ -42,9 +42,11 @@ jobs:
         run: |
           npm run build
           cp dist/index.html dist/404.html
-          # one file per inner page, so GitHub answers 200 for it instead of 404
+          # one file per inner page, so GitHub answers 200 for it instead of 404;
+          # each names the same page of marwandev.com as the original
           for page in mentions-legales confidentialite conditions-utilisation; do
-            cp dist/index.html "dist/$page.html"
+            sed "s#href=\"https://marwandev.com/\"#href=\"https://marwandev.com/$page\"#" dist/index.html > "dist/$page.html"
+            grep -q "rel=\"canonical\" href=\"https://marwandev.com/$page\"" "dist/$page.html"
           done
 
       - name: Deploy to gh-pages branch
