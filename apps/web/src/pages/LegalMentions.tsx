@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { PROFILE } from '@data/portfolio'
+import { VIA_EMAIL } from '@utils/siteMode'
 import '@styles/pages/_legal.scss'
 
 export function LegalMentions() {
@@ -32,11 +33,12 @@ export function LegalMentions() {
         <section className="legal-page__section">
           <h2>Hébergement</h2>
           <p>
-            <strong>Interface statique :</strong> Cloudflare, Inc. — 101 Townsend St, San Francisco,
-            CA 94107, États-Unis (Tél. : {PROFILE.hostPhone}).
+            <strong>Interface statique :</strong> GitHub, Inc. (GitHub Pages) — 88 Colin P. Kelly Jr.
+            St., San Francisco, CA 94107, États-Unis.
             <br />
-            <strong>API &amp; Base de données :</strong> Hostinger International Ltd. — 61 Lordou
-            Vironos str., 6023 Larnaca, Chypre (serveur VPS en Union européenne).
+            <strong>{VIA_EMAIL ? 'Messagerie' : 'API & Base de données'} :</strong> Hostinger
+            International Ltd. — 61 Lordou Vironos str., 6023 Larnaca, Chypre
+            {VIA_EMAIL ? '' : ' (serveur VPS en Union européenne)'}.
           </p>
         </section>
 
