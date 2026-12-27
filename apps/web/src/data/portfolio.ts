@@ -30,6 +30,7 @@ export const PROFILE = {
   siren: '949 421 515',
   siret: '949 421 515 00030',
   tvaMention: 'TVA non applicable, art. 293 B du CGI',
+  hostPhone: '+1 (415) 735-4488', // GitHub, Inc. in the RIPE register, for the network of GitHub Pages
 } as const
 
 export interface ServiceItem {
