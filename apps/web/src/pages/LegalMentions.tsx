@@ -34,7 +34,7 @@ export function LegalMentions() {
           <h2>Hébergement</h2>
           <p>
             <strong>Interface statique :</strong> GitHub, Inc. (GitHub Pages) — 88 Colin P. Kelly Jr.
-            St., San Francisco, CA 94107, États-Unis.
+            St., San Francisco, CA 94107, États-Unis (Tél. : {PROFILE.hostPhone}).
             <br />
             <strong>{VIA_EMAIL ? 'Messagerie' : 'API & Base de données'} :</strong> Hostinger
             International Ltd. — 61 Lordou Vironos str., 6023 Larnaca, Chypre
