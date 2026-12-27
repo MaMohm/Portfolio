@@ -153,6 +153,10 @@
   border-top: 1px solid var(--ft-line);
   font-size: 1.4rem;
   color: var(--ft-muted);
+
+  p {
+    color: inherit; // the global paragraph grey is too dark here
+  }
 }
 
 .ft_top-btn {

@@ -6,6 +6,7 @@ import {
   type ProjectRecord,
 } from '@data/portfolio'
 import { apiJson } from '@services/apiClient'
+import { VIA_EMAIL } from '@utils/siteMode'
 import { Hero } from '@sections/Hero/Hero'
 import { About } from '@sections/About/About'
 import { Services } from '@sections/Services/Services'
@@ -25,6 +26,7 @@ export function Home() {
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
+    if (VIA_EMAIL) return // published without the API: the bundled content is the content
     let active = true
     setLoading(true)
     apiJson<PortfolioApiPayload>('/api/portfolio', { method: 'GET' })
