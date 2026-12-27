@@ -118,6 +118,10 @@ export function Privacy() {
               </tr>
             </tbody>
           </table>
+          <p>
+            Pour filtrer et acheminer les e-mails, Hostinger peut faire appel à des prestataires
+            situés hors de l&apos;Union européenne (Clauses contractuelles types).
+          </p>
         </section>
 
         <section className="legal-page__section">

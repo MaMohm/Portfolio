@@ -168,7 +168,16 @@ export function ContactForm() {
           </span>
         </label>
       ) : (
-        <p className="ct_note">Le bouton ouvre votre messagerie avec le message prêt à envoyer.</p>
+        <p className="ct_note">
+          Le bouton ouvre votre messagerie avec le message prêt à envoyer. Vos données servent
+          uniquement à répondre à votre demande et sont conservées 12 mois après notre dernier
+          échange. Voir la{' '}
+          {/* new tab: the visitor keeps the message being written */}
+          <Link to="/confidentialite" target="_blank">
+            politique de confidentialité
+          </Link>{' '}
+          (nouvel onglet).
+        </p>
       )}
 
       <button
